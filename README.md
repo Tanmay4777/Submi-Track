@@ -1,59 +1,133 @@
-# Submi-Track
+# 🎓 Submi-Track by Tanmay Sah
 
-An academic workflow platform for students, teachers and administrators: assignments, secure submissions, grading, a doubt-resolution community, notifications, analytics and an admin control center.
+**An All-in-One Academic Workflow Management Platform**
 
-## Features
+Submi-Track is a centralized academic management platform designed to simplify assignment distribution, student submissions, grading, and doubt resolution. It connects Students, Teachers, and Administrators through role-based workspaces.
 
-| Module | Highlights |
-| --- | --- |
-| Auth & roles | Email/password, session persistence, Student / Teacher / Admin roles stored in a separate roles table, route + API guards |
-| Assignments | Draft → publish → archive, deadlines, marks, attachments, search, filters, pagination |
-| Submissions | PDF/DOC/DOCX up to 20 MB (extension + magic-byte checks), resubmission history, late tracking, grading & feedback, signed downloads |
-| Analytics | Role-specific dashboards with KPI cards, charts and period/subject filters |
-| Doubts | Threaded replies, upvotes, accepted answers, pin/close/hide moderation, reporting |
-| Notifications | Database triggers, per-category preferences, dedupe keys, hourly deadline-reminder job |
-| Admin | Users & roles, activation, content moderation, report queue, audit log |
-| Workspace | Courses, schedule, global search, activity timeline, onboarding tour |
+## 🚀 Key Features
 
-## Tech stack
+- **Assignment Management:** Create, publish, archive, and manage assignments with deadlines, marks, and attachments.
+- **Submission Tracking:** Secure PDF/DOC/DOCX uploads, resubmission history, late submission tracking, and grading.
+- **Role-Based Dashboards:** Dedicated dashboards for Students, Teachers, and Administrators.
+- **Doubt Resolution Community:** Threaded discussions, replies, upvotes, and accepted answers.
+- **Analytics & Reports:** Interactive dashboards, performance charts, and academic progress tracking.
+- **Notification System:** Automated notifications, deadline reminders, and customizable preferences.
+- **Admin Control Center:** User management, role assignment, content moderation, and audit logs.
+- **Global Search:** Search across academic resources and platform activities.
 
-TanStack Start (React 19, Vite 7, SSR on edge workers), TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Query, Recharts, Zod, Lovable Cloud (Postgres, auth, storage, cron).
+## 🛠️ Tech Stack
 
-## Architecture
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Framework | TanStack Start |
+| Styling | Tailwind CSS v4, shadcn/ui |
+| Backend | TanStack Server Functions |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
+| State Management | TanStack Query |
+| Charts | Recharts |
+| Validation | Zod |
+| Build Tool | Vite |
+| Deployment | Lovable Cloud |
+
+## 👥 User Roles
+
+**Student**
+- View and submit assignments.
+- Track submission status and grades.
+- Participate in doubt discussions.
+- Monitor academic progress.
+
+**Teacher**
+- Create and publish assignments.
+- Review student submissions.
+- Provide grades and feedback.
+- Manage courses and resolve doubts.
+
+**Administrator**
+- Manage users and roles.
+- Monitor platform activity.
+- Moderate discussions and reports.
+- Access administrative analytics.
+
+## 🔐 Security Features
+
+- Role-Based Access Control (RBAC).
+- Row-Level Security (RLS).
+- Protected server-side functions.
+- Input validation and sanitization.
+- File type and magic-byte validation.
+- Rate limiting and secure file downloads.
+- Session-based authentication.
+
+## 📁 Project Structure
 
 ```text
 src/
-  routes/            File-based routes (/, /login, /signup, /app/*)
-  components/        UI: layout, dashboards, modules, admin, notifications, onboarding
-  lib/*.functions.ts Server functions (validated, auth middleware, RLS-scoped)
-  lib/security.ts    Sanitisation + rate limiting helpers
-  lib/upload.ts      Client file validation + private uploads
-  server.ts          Security headers, same-origin CORS
+├── components/
+│   ├── admin/
+│   ├── auth/
+│   ├── dashboards/
+│   ├── layout/
+│   ├── modules/
+│   ├── notifications/
+│   └── onboarding/
+├── lib/
+├── routes/
+└── server.ts
+
+drizzle/
+├── migrations/
+└── schema.ts
+
+public/
 ```
 
-Security model: Row-Level Security on every table, `has_role()` security-definer checks, privileged client loaded only inside handlers after role verification, per-user rate limits, input sanitisation, private storage with short-lived signed URLs.
+## ⚙️ Installation & Setup
 
-## Environment
+**1. Clone the repository**
 
-Copy `.env.example` to `.env`:
+```bash
+git clone <your-repository-url>
+cd scholastic-submission-hub-main
+```
 
-| Variable | Purpose |
-| --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | Browser backend config (public) |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Server-side backend config |
-| `VITE_APP_NAME`, `VITE_DEFAULT_INSTITUTION` | Branding |
+**2. Install dependencies**
 
-Service-role keys are injected by the platform and never committed.
-
-## Development
-
-```sh
+```bash
 bun install
+```
+
+**3. Configure environment variables**
+
+Create a `.env` file using `.env.example` and configure the required Supabase credentials.
+
+**4. Start the development server**
+
+```bash
 bun run dev
 ```
 
-The first account to sign up can claim the Admin role; later accounts choose Student or Teacher.
+**5. Build the project**
 
-## Deployment
+```bash
+bun run build
+```
 
-Publish from the Lovable editor. Backend changes (database, policies, scheduled jobs) apply immediately; frontend changes go live when you click Update in the publish dialog.
+## 🎯 Project Objective
+
+The main objective of Submi-Track is to eliminate fragmented academic workflows by bringing assignment management, submissions, grading, communication, and performance monitoring into one secure and organized platform.
+
+---
+
+## 👨‍💻 Developed By
+
+**Tanmay Sah**
+
+Project: Submi-Track  
+Category: Full-Stack Web Development  
+Focus: Academic Workflow Automation
+
+---
+**Submi-Track — One Workspace. Every Academic Workflow.**
