@@ -29,7 +29,7 @@ Submi-Track is a centralized academic management platform designed to simplify a
 | Charts | Recharts |
 | Validation | Zod |
 | Build Tool | Vite |
-| Deployment | Lovable Cloud |
+| Deployment | Cloudflare Workers |
 
 ## 👥 User Roles
 
@@ -114,6 +114,18 @@ bun run dev
 ```bash
 bun run build
 ```
+
+## 🚀 Deploy to Cloudflare Workers
+
+The `main` branch deploys automatically through GitHub Actions. In the repository settings, add these under **Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to deploy Workers.
+- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID.
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` — keep this secret; never commit it to the repository.
+
+The deployment uses the Supabase credentials both when building the client and as Worker runtime secrets. After the first successful workflow run, the site is available at `https://submi-track.<your-workers.dev-subdomain>.workers.dev`.
 
 ## 🎯 Project Objective
 
