@@ -3,7 +3,7 @@
 **An All-in-One Academic Workflow Management Platform**
 
 Submi-Track is a centralized academic management platform designed to simplify assignment distribution, student submissions, grading, and doubt resolution. It connects Students, Teachers, and Administrators through role-based workspaces.
-
+ 
 ## 🚀 Key Features
 
 - **Assignment Management:** Create, publish, archive, and manage assignments with deadlines, marks, and attachments.
